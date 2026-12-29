@@ -1,27 +1,31 @@
-# Freelance portfolio design direction
+# Midnight Obsidian · Ashok Subramanian
 
-Adapted from UI UX Pro Max portfolio and case study recommendations. Use this as the starting point for the first responsive design.
-
-## The first screen
-
-Let prospective clients see one voice workflow in action. Use a two-column layout with a clear headline and project enquiry link on the left. On the right, show a compact, illustrated call transcript using fictional data. Label it “Example call” and make the handoff understandable at a glance.
-
-| Moment | Example |
-| --- | --- |
-| Caller | “Can I speak to someone about moving my appointment?” |
-| Assistant | “I’ll put you through to scheduling.” |
-| Staff view | Transfer to scheduling · Appointment change requested |
-
-Provide the whole exchange as readable HTML. If audio becomes available, let users start and stop it and use the transcript independently. Keep the primary action visible before the transcript on small screens.
+**Approved direction** — Option A. A dark-first personal portfolio with a light theme, original metallic 3D artwork, editorial type and cinematic movement. Create an independent visual identity. Use [UI UX Pro Max](../../.agents/skills/ui-ux-pro-max/SKILL.md) for component and accessibility guidance.
 
 ## Visual language
 
-- Use a paper background (#FAFAFA), ink headings (#09090B), slate secondary text (#475569) and blue links and actions (#2563EB). Use white text on filled blue buttons. Underline links in prose.
-- Set headings in Poppins 600 and body copy in Open Sans 400. Start body text at 17px with 1.6 line height and limit long passages to 68 characters per line. Scale the main headline between 36px and 68px.
-- Use a 1200px maximum page width, 20px mobile gutters, a 12-column desktop grid and an 8px spacing scale. Give examples and project imagery more space than decorative elements.
-- Show two selected projects with a descriptive title, one sentence about the client problem and a visible case link. Use a real, approved capture or a clearly labelled illustrative diagram. Keep technical detail available below the summary.
-- Reuse **Discuss a project** in the header, hero and at the end of each service or case. Carry the service choice into the form so visitors can edit it.
+- Use [semantic theme tokens](../../src/styles/tokens.css) for backgrounds, surfaces, cards, text, accents, dividers, control borders and focus. The approved dark palette pairs near-black with electric blue and cyan. The companion light palette uses cool whites, ink, deeper blue and teal. Use the paired on-accent color for filled buttons.
+- Default to dark on the first visit. Store an explicit choice and apply it before the first paint. Keep the toggle labelled and keyboard accessible in both navigation layouts. Adapt the scene lighting, images and poster to both themes.
+- Use Space Grotesk for headings, DM Sans for body and IBM Plex Mono for technical labels. Use local font files. Start with fluid 40–88px hero type, 16–18px body, 1.6 body line height and a 65-character reading width.
+- Use a responsive 12-column desktop grid, a 1240px maximum content width and 20px mobile gutters. Keep generous spacing around headlines and project imagery. Reserve translucent glass for floating navigation. Restrict grain and gradients to decorative layers.
 
-## Review criteria
+## Composition
 
-The page should read in order with scripts disabled. Keep transitions short and honor reduced motion. Use visible focus rings, labelled fields, text alternatives and at least 44px touch targets. Check contrast against actual backgrounds. Test at 375, 768, 1024 and 1440px, plus a 320px reflow check. Verify the main action, example and navigation with keyboard alone and at 200% zoom.
+**Home** — Pair a large left-aligned headline with a procedural sculpture of connected metallic ribbons and sparse illuminated particles. Keep Start a Project and Explore My Work prominent. On phones, put the headline and actions before a compact visual. Keep decorative canvases out of the accessibility tree.
+
+**Services** — Arrange seven service tiles in a varied grid. Give Digital Marketing a distinctive illustration of a search result leading to a campaign page and enquiry. Give each tile a visible link. Use a common detail template with a service-specific example.
+
+**Work and insights** — Use large project covers and briefs that lead into architecture diagrams and decisions. Switch to a quieter reading layout for articles. Use a short CTA at the end of each case. Prefer clear, stable fields and actions on Contact.
+
+## Motion ownership
+
+| Owner | Where to use it | Fallback and cleanup |
+| --- | --- | --- |
+| Lenis | Smooth document scroll | One instance with native anchor, keyboard and history behavior. Destroy on teardown. |
+| GSAP and ScrollTrigger | Headline masks, staggered reveals, slow image zoom, subtle parallax and desktop project pinning | Drive Lenis from one clock when linked. Scope animations to the section and revert them on unmount. Preserve readable text and document order. |
+| Three.js, React Three Fiber and Drei | Hero auto-rotation, gentle float, slow camera pan and limited pointer response | Lazy-load the canvas over a dimensioned static poster. Pause offscreen, cap pixel density and release GPU resources. Show the poster on error or unavailable WebGL. |
+| Motion for React and CSS | Mobile menu, accordion, progress indicator, button and icon feedback | Use one owner per animated property. Provide equivalent keyboard interactions. |
+
+Use marquee motion with a pause control. Reserve magnetic buttons, border beams, spotlights, card tilt and perspective transitions for places where they help visitors identify an action. Keep actual hit areas stable. Animate counters only for verified figures. Use scrolling effects sparingly on touch devices.
+
+Honor reduced motion with native scrolling, a static hero, unpinned sections and immediate readable content. Design for visible focus, normal text contrast of at least 4.5 to 1, 44px touch targets and narrow screens. Keep key content visible when JavaScript is unavailable.
