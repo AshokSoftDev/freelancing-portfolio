@@ -23,3 +23,7 @@ Open the repository root in Codex. A useful prompt is “Read AGENTS.md and cont
 ```sh
 python3 -B .agents/skills/ui-ux-pro-max/scripts/search.py "server client components" --stack nextjs -n 2
 ```
+
+## Run locally
+
+Use Node 22.13+ and npm. Run `npm ci`, then `npm run dev` and open http://localhost:3000. For the production build run `npm run build` followed by `npm start`. Fonts, demos and editorial content are local.
