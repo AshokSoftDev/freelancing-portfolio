@@ -1,46 +1,69 @@
-import {BufferGeometry,Float32BufferAttribute,Vector3} from 'three'
+import { BufferGeometry, Float32BufferAttribute, Vector3 } from "three";
 
 // A closed trefoil with a flattened cross-section and continuous, fluted edges.
-function path(t:number){
- return new Vector3( Math.sin(t)+2*Math.sin(2*t), Math.cos(t)-2*Math.cos(2*t), -1.22*Math.sin(3*t))
+function path(t: number) {
+  return new Vector3(
+    Math.sin(t) + 2 * Math.sin(2 * t),
+    Math.cos(t) - 2 * Math.cos(2 * t),
+    -1.22 * Math.sin(3 * t),
+  );
 }
-export function createRibbon(){
- const length=480,width=120
- const positions:number[]=[],indices:number[]=[],uv:number[]=[]
- for(let i=0;i<=length;i++){
- const t=i/length*Math.PI*2
- const center=path(t)
- const tangent=path(t+.0001).sub(path(t-.0001)).normalize()
- const side=new Vector3(tangent.y,-tangent.x,0).normalize()
- side.applyAxisAngle(tangent,0.72*Math.cos(3*t+.55)+.42)
- const up=tangent.clone().cross(side)
- for(let j=0;j<=width;j++){
- const a=j/width*2*Math.PI
- const point=center.clone().addScaledVector(side,.84*Math.cos(a)).addScaledVector(up,.46*Math.sin(a))
- positions.push(...point.toArray())
- uv.push(i/length,j/width)
- if(i<length&&j<width){
- const k=i*(width+1)+j
- indices.push(k,k+1,k+width+1,k+1,k+width+2,k+width+1)
- }
- }
- }
- const geometry=new BufferGeometry()
- geometry.setAttribute('position',new Float32BufferAttribute(positions,3))
- geometry.setAttribute('uv',new Float32BufferAttribute(uv,2))
- geometry.setIndex(indices)
- geometry.computeVertexNormals()
- // Weld normal directions at both UV seams without breaking the texture coordinates.
- const normals=geometry.getAttribute('normal')
- function weld(a:number,b:number){
- const n=new Vector3().fromBufferAttribute(normals,a).add(new Vector3().fromBufferAttribute(normals,b)).normalize()
- for(const i of [a,b]) normals.setXYZ(i,n.x,n.y,n.z)
- }
- for(let i=0;i<=length;i++)weld(i*(width+1),i*(width+1)+width)
- for(let j=0;j<=width;j++)weld(j,length*(width+1)+j)
- return geometry
+export function createRibbon() {
+  const length = 480,
+    width = 120;
+  const positions: number[] = [],
+    indices: number[] = [],
+    uv: number[] = [];
+  for (let i = 0; i <= length; i++) {
+    const t = (i / length) * Math.PI * 2;
+    const center = path(t);
+    const tangent = path(t + 0.0001)
+      .sub(path(t - 0.0001))
+      .normalize();
+    const side = new Vector3(tangent.y, -tangent.x, 0).normalize();
+    side.applyAxisAngle(tangent, 0.72 * Math.cos(3 * t + 0.55) + 0.42);
+    const up = tangent.clone().cross(side);
+    for (let j = 0; j <= width; j++) {
+      const a = (j / width) * 2 * Math.PI;
+      const point = center
+        .clone()
+        .addScaledVector(side, 0.84 * Math.cos(a))
+        .addScaledVector(up, 0.46 * Math.sin(a));
+      positions.push(...point.toArray());
+      uv.push(i / length, j / width);
+      if (i < length && j < width) {
+        const k = i * (width + 1) + j;
+        indices.push(
+          k,
+          k + 1,
+          k + width + 1,
+          k + 1,
+          k + width + 2,
+          k + width + 1,
+        );
+      }
+    }
+  }
+  const geometry = new BufferGeometry();
+  geometry.setAttribute("position", new Float32BufferAttribute(positions, 3));
+  geometry.setAttribute("uv", new Float32BufferAttribute(uv, 2));
+  geometry.setIndex(indices);
+  geometry.computeVertexNormals();
+  // Weld normal directions at both UV seams without breaking the texture coordinates.
+  const normals = geometry.getAttribute("normal");
+  function weld(a: number, b: number) {
+    const n = new Vector3()
+      .fromBufferAttribute(normals, a)
+      .add(new Vector3().fromBufferAttribute(normals, b))
+      .normalize();
+    for (const i of [a, b]) normals.setXYZ(i, n.x, n.y, n.z);
+  }
+  for (let i = 0; i <= length; i++)
+    weld(i * (width + 1), i * (width + 1) + width);
+  for (let j = 0; j <= width; j++) weld(j, length * (width + 1) + j);
+  return geometry;
 }
-export const vertexShader=`
+export const vertexShader = `
  varying vec3 n,eye;
  varying vec2 v;
  void main(){
@@ -49,8 +72,8 @@ export const vertexShader=`
  eye=-p.xyz;
  v=uv;
  gl_Position=projectionMatrix*p;
- }`
-export const fragmentShader=`
+ }`;
+export const fragmentShader = `
  varying vec3 n,eye;
  varying vec2 v;
  float strip(float x,float w){return exp(-pow(abs(x)/w,2.));}
@@ -82,4 +105,4 @@ export const fragmentShader=`
  col+=vec3(.4,.78,1.)*strip(sin(angle*4.),.03);
  col*=smoothstep(-2.4,1.4, -eye.z+12.)*.66+.34;
  gl_FragColor=vec4(col,1.);
- }`
+ }`;

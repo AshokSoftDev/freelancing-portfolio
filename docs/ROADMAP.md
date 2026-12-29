@@ -1,6 +1,6 @@
 # Delivery stages and session handoff
 
-**Current stage** — 10 · Active
+**Current stage** — Stages 01–12 complete. Testing and launch deferred to Ashok.
 
 **How to update** — Use Ready, Active, Blocked, Planned, Done or Deferred. Keep one current stage. When starting, mark it Active. For partial work, add checkboxes under the stage and record the remaining items. Mark Done when the deliverables exist. Put the next eligible stage in Ready and replace the handoff. Capture any blocker with the input needed to resolve it.
 
@@ -16,9 +16,9 @@
 | 07 · Work | Done | Deliver index and five case studies with project-specific visuals, roles, trade-offs and accurate outcomes. |
 | 08 · About | Done | Write original biography, experience, engineering approach, skills and contact path. |
 | 09 · Insights | Done | Build local MDX index and article templates with original articles, source links and reading navigation. |
-| 10 · Contact and utility pages | Active | Finish local brief preparation, service selection, field feedback, privacy and custom 404. |
-| 11 · SEO, AEO and GEO | Planned | Consolidate metadata, structured data, internal links, direct answers, sitemap, robots and production origin handling. Write search-friendly copy throughout earlier stages. |
-| 12 · Responsive refinement | Planned | Complete narrow, medium and wide layouts, both themes, keyboard states, reduced motion and graceful fallbacks across all templates. |
+| 10 · Contact and utility pages | Done | Finish local brief preparation, service selection, field feedback, privacy and custom 404. |
+| 11 · SEO, AEO and GEO | Done | Consolidate metadata, structured data, internal links, direct answers, sitemap, robots and production origin handling. Write search-friendly copy throughout earlier stages. |
+| 12 · Responsive refinement | Done | Complete narrow, medium and wide layouts, both themes, keyboard states, reduced motion and graceful fallbacks across all templates. |
 | 13 · Testing | Deferred | When requested, review browser behavior, accessibility, performance, structured data and links. |
 | 14 · Connections and launch | Deferred | Ashok will handle hosting, domain and external connectivity later. Email delivery, analytics, live APIs and search console setup belong here. |
 
@@ -44,12 +44,12 @@ Check a page when its design, content and local interactions are implemented. Ke
 - [x] About
 - [x] Insights index
 - [x] Individual articles
-- [ ] Contact
-- [ ] Privacy
-- [ ] Custom 404
+- [x] Contact
+- [x] Privacy
+- [x] Custom 404
 
 ## Latest handoff
 
-**Completed** — About page and three authored MDX articles completed along with the case studies and services.
+**Completed** — Stages 01–12 are implemented. The production build completed with TypeScript and generated 27 static entries including framework and metadata routes. The service spotlight is original because the 21st.dev source requires authentication. No functional or browser test suite was run. Contact prepares a local brief and supports copying or opening an email draft.
 
-**Next action** — Implement local contact, privacy and error handling.
+**Next action** — Ashok owns testing and external connections. Before launch, confirm service scope and profile details and set SITE_URL only on the public production build. See [the README](../README.md) for setup. Record specific findings here when development resumes.

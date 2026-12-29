@@ -27,3 +27,16 @@ python3 -B .agents/skills/ui-ux-pro-max/scripts/search.py "server client compone
 ## Run locally
 
 Use Node 22.13+ and npm. Run `npm ci`, then `npm run dev` and open http://localhost:3000. For the production build run `npm run build` followed by `npm start`. Fonts, demos and editorial content are local.
+
+## Production settings
+
+Set `SITE_URL` to the public HTTPS origin (for example, `https://example.com`) **before** building for production. Omit it on previews. Without an origin the pages use noindex, robots.txt disallows crawlers and the sitemap has no entries. A rebuild picks up a new domain. No tracking or mail credentials are required.
+
+The contact page prepares a brief entirely in the browser and offers clipboard and mailto actions. Update the public links in `src/content/profile.ts` before release if needed. Confirm availability, case study details and marketing scope with Ashok before publishing.
+
+## Editing the portfolio
+
+- Service summaries are in `src/content/services.ts`. Each slug has matching MDX in `src/content/services/`.
+- Projects and insights use `src/content/editorial.ts` and matching files in `src/content/work/` or `src/content/insights/`. Use trusted, reviewed MDX only. It runs at build time.
+- The hero uses a custom Three.js shader. Its static poster is `public/images/ribbon.webp`. Update the poster if the geometry changes.
+- The technology marquee adapts [Magic UI’s Marquee](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/magicui/marquee.tsx) under its [MIT license](MAGIC-UI-LICENSE). The service spotlight is an original local implementation inspired by the [21st.dev Spotlight listing](https://21st.dev/@manuarora700/components/spotlight).
