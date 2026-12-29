@@ -1,6 +1,6 @@
 # Delivery stages and session handoff
 
-**Current stage** — 06 · Active
+**Current stage** — 10 · Active
 
 **How to update** — Use Ready, Active, Blocked, Planned, Done or Deferred. Keep one current stage. When starting, mark it Active. For partial work, add checkboxes under the stage and record the remaining items. Mark Done when the deliverables exist. Put the next eligible stage in Ready and replace the handoff. Capture any blocker with the input needed to resolve it.
 
@@ -12,11 +12,11 @@
 | 03 · Interaction foundation | Done | Set up Lenis, GSAP, ScrollTrigger and Motion with shared lifecycle, reduced-motion handling and reusable reveal components. Select suitable Magic UI and 21st.dev components. |
 | 04 · 3D hero | Done | Build original ribbon sculpture, lighting, particles, camera motion, conditional rendering and static fallback. |
 | 05 · Homepage | Done | Complete the full section sequence in the brief and connect the navigation, CTAs and service catalog. |
-| 06 · Services | Active | Deliver index and seven detail pages with distinct examples, buyer answers and contact links. |
-| 07 · Work | Planned | Deliver index and five case studies with project-specific visuals, roles, trade-offs and accurate outcomes. |
-| 08 · About | Planned | Write original biography, experience, engineering approach, skills and contact path. |
-| 09 · Insights | Planned | Build local MDX index and article templates with original articles, source links and reading navigation. |
-| 10 · Contact and utility pages | Planned | Finish local brief preparation, service selection, field feedback, privacy and custom 404. |
+| 06 · Services | Done | Deliver index and seven detail pages with distinct examples, buyer answers and contact links. |
+| 07 · Work | Done | Deliver index and five case studies with project-specific visuals, roles, trade-offs and accurate outcomes. |
+| 08 · About | Done | Write original biography, experience, engineering approach, skills and contact path. |
+| 09 · Insights | Done | Build local MDX index and article templates with original articles, source links and reading navigation. |
+| 10 · Contact and utility pages | Active | Finish local brief preparation, service selection, field feedback, privacy and custom 404. |
 | 11 · SEO, AEO and GEO | Planned | Consolidate metadata, structured data, internal links, direct answers, sitemap, robots and production origin handling. Write search-friendly copy throughout earlier stages. |
 | 12 · Responsive refinement | Planned | Complete narrow, medium and wide layouts, both themes, keyboard states, reduced motion and graceful fallbacks across all templates. |
 | 13 · Testing | Deferred | When requested, review browser behavior, accessibility, performance, structured data and links. |
@@ -27,29 +27,29 @@
 Check a page when its design, content and local interactions are implemented. Keep deferred integrations separate.
 
 - [x] Home
-- [ ] Services index
-- [ ] AI Voice Agents & Automation
-- [ ] Custom AI & RAG Solutions
-- [ ] Full-Stack Web Development
-- [ ] SaaS Product Development
-- [ ] Cloud Telephony & WebRTC
-- [ ] AWS & Cloud Infrastructure
-- [ ] Digital Marketing
-- [ ] Work index
-- [ ] Primetalk AI
-- [ ] PrimeVoice
-- [ ] Scribe4me & VoiceEHR
-- [ ] Personal RAG
-- [ ] E-commerce platform
-- [ ] About
-- [ ] Insights index
-- [ ] Individual articles
+- [x] Services index
+- [x] AI Voice Agents & Automation
+- [x] Custom AI & RAG Solutions
+- [x] Full-Stack Web Development
+- [x] SaaS Product Development
+- [x] Cloud Telephony & WebRTC
+- [x] AWS & Cloud Infrastructure
+- [x] Digital Marketing
+- [x] Work index
+- [x] Primetalk AI
+- [x] PrimeVoice
+- [x] Scribe4me & VoiceEHR
+- [x] Personal RAG
+- [x] E-commerce platform
+- [x] About
+- [x] Insights index
+- [x] Individual articles
 - [ ] Contact
 - [ ] Privacy
 - [ ] Custom 404
 
 ## Latest handoff
 
-**Completed** — Homepage, responsive foundations, custom project illustrations and shared catalog views implemented.
+**Completed** — About page and three authored MDX articles completed along with the case studies and services.
 
-**Next action** — Add service pages with authored MDX content.
+**Next action** — Implement local contact, privacy and error handling.

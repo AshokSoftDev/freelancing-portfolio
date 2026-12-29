@@ -1,0 +1,17 @@
+## The problem
+
+A phone number can appear in several systems. The provider tracks its status, an administrator assigns it to an extension, and a routing rule decides where the next call goes. Those records do not always change at the same time.
+
+## My role
+
+As part of my healthcare communications work I built provisioning workflows across Twilio and Telnyx. I brought number inventory, extension assignment and SIP routing together and implemented Hosted SMS porting with carrier verification and status webhooks.
+
+## Why the request stays open
+
+Submitting a port request only establishes that a request exists. Carrier review can continue long after the operator leaves the page. Modelling those states separately allows a person to return to the number and understand what is still outstanding.
+
+The cost is more state to track. A webhook can arrive late, and an operator needs the event history to understand a mismatch between the provider and the local record.
+
+## What changed
+
+Operators had one place to manage numbers and routing, follow a port through verification and inspect call events across the number’s lifecycle.

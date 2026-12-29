@@ -1,0 +1,15 @@
+Build a versioned release, check its health and keep the previous working version available. Database changes need their own recovery plan because reverting an application alone may leave incompatible data behind.
+
+## Plan a recoverable release
+
+For a Node.js API, I’d introduce a compatible database change first, deploy the application to a small share of traffic and watch latency and error rates. If the new version struggles, the previous version can still serve requests.
+
+## What I deliver
+
+- An AWS environment map and access boundaries
+- A repeatable deployment process with a documented rollback path
+- Monitoring, alert routing and an incident checklist
+
+## What I need from you
+
+Bring the current architecture, a typical traffic pattern and downtime limits. We’ll prioritize risks against your operating budget.

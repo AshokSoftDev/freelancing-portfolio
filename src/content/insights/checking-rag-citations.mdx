@@ -1,0 +1,20 @@
+Open the cited passage and ask whether it supports the exact claim, including the dates, quantities and exceptions. A passage can be relevant to a question and still fail to answer it.
+
+## Try a small counterexample
+
+Suppose a demo handbook says “Unopened items may be returned within 30 days. Custom orders are excluded.” Ask whether a personalized item can be returned after ten days.
+
+An answer that quotes the 30-day rule while omitting the exception is misleading even if it links to the right page.
+
+## Trace the error backwards
+
+- **Open the source.** Is this the current version of the handbook?
+- **Inspect the retrieved text.** Did the chunk end before the exception? If so, revisit section boundaries and overlap.
+- **Check the ranking.** Was a more specific policy retrieved but placed far below the general rule?
+- **Read the answer.** If both sentences reached the model, ask it to identify exceptions before making a recommendation.
+
+## Keep the evidence close
+
+Display the relevant excerpt, source title and location alongside the claim. Give readers a way to report a mismatch. When a policy changes, retain a small set of questions with expected supporting passages so reviewers can repeat the exercise.
+
+My [Personal RAG workspace](https://github.com/AshokSoftDev/rag_ai) illustrates how hybrid retrieval and citation inspection fit together.

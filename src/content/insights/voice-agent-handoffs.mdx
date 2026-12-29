@@ -1,0 +1,18 @@
+Transfer a call when the caller requests a person, when the action requires human judgment or when the agent has failed to understand the same request twice. The last rule is a starting point to tune with your team.
+
+## Start with a concrete request
+
+A caller says, “I need to move tomorrow’s appointment and ask the nurse a question.” Scheduling may be automated. Deciding who should answer the second part belongs to the clinic. Offer a person before asking the caller to repeat details.
+
+## Agree on the handoff contract
+
+1. **Destination.** Identify the queue and opening hours. A transfer to a closed desk needs a different path.
+2. **Context.** Pass the smallest useful summary, such as “rescheduling request, also wants to speak to a nurse.” Check what the receiving system is allowed to display.
+3. **Confirmation.** Distinguish a ringing phone from an answered call. Record the final outcome.
+4. **Fallback.** Decide what to say on busy, timeout and failure. Offer a callback only if a team owns that queue.
+
+## A useful review question
+
+Pick a transferred call and ask the receiving agent what the caller had to explain again. That answer often reveals the missing field in your handoff.
+
+For a provider example, the [Twilio Dial documentation](https://www.twilio.com/docs/voice/twiml/dial) describes the status values returned after a dial attempt. Translate provider events into outcomes your staff understand.

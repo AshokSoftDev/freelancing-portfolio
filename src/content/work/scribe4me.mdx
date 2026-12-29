@@ -1,0 +1,17 @@
+## The problem
+
+In a clinical conversation, a pause might mean someone is looking up a result. Treating every silence as the end of the recording can lose the beginning of the next sentence.
+
+## My role
+
+I worked on browser recording and transcription for Scribe4me and VoiceEHR as part of my healthcare engineering role. I connected MediaRecorder audio chunks to a WebSocket pipeline and used FFmpeg to normalize the stream for speech recognition.
+
+## Choosing a chunk boundary
+
+Short chunks let transcription begin while a conversation is in progress. Cut too aggressively and the recognizer loses context. I used adaptive silence detection to handle pauses while preserving speech across chunks.
+
+Appointment context travels alongside the recording so that the transcript belongs to the correct visit. The text can then be organized into subjective, objective, assessment and plan sections.
+
+## What the workflow produces
+
+A clinician receives a draft SOAP note tied to the appointment. Clinical review remains essential, especially for names, quantities and statements that could change the meaning of a note.

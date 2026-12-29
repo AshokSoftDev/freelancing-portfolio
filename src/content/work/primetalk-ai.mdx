@@ -1,0 +1,17 @@
+## The problem
+
+At S10 Healthcare Solutions, I worked on a front-office platform where a receptionist might take a call while a fax is arriving. The call needs immediate attention. A document can wait in a queue, but it still belongs to one specific organization.
+
+## Where I drew the boundary
+
+I worked on database-per-tenant isolation and integrated AI voice receptionists, WebRTC calling and real-time communication. For incoming documents I used a separate asynchronous path for classification and extraction.
+
+Consider two clinics with similar patient names. The receiving organization has to be established before any document lookup. A queued job needs that same context when it runs later.
+
+## The trade-off
+
+Separate databases make the storage boundary explicit. They also multiply the operational work of rolling out schema changes. That cost is part of the architecture decision.
+
+## What the team could do
+
+The platform combined calling, secure messaging, video and inbound document handling. A front-office team could route a call while document processing continued independently.

@@ -1,0 +1,17 @@
+## The problem
+
+In a reusable storefront, a developer building a homepage and a merchant changing inventory need different permissions. I developed this independent template to explore that boundary across several applications.
+
+## What I built
+
+I separated the storefront, merchant tools and developer workspace. A Fastify backend handles protected operations with PostgreSQL. Operator roles and group grants determine who can access merchant features.
+
+The storefront also needs consistent product information. A selected variant should produce the same price and identity in the rendered page, its social preview and its structured data.
+
+## The trade-off
+
+Separate interfaces give each operator a focused workflow. Sharing product and access rules across applications takes discipline, particularly when a new field changes both the page and its search metadata.
+
+## Current scope
+
+The template contains catalog and inventory workflows, operator access and homepage revisions. Demonstration products are synthetic. This is a development project with a working reference architecture.

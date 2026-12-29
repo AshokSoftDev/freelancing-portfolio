@@ -1,0 +1,17 @@
+## The problem
+
+An answer over a collection of documents is useful only if a reader can check it. I built Personal RAG as an independent project to make the retrieval process visible from upload to citation.
+
+## Two ways to find the passage
+
+The Angular workspace accepts PDF, text and Markdown files. An Express service indexes document chunks in PostgreSQL. I combined full-text search with vector search using pgvector and merged the ranked lists with reciprocal rank fusion.
+
+A product identifier is a good reason to keep keyword search. A question that paraphrases the manual is a good reason to keep semantic search.
+
+## The trade-off
+
+Two retrieval methods mean more indexing work and more failure modes. I included fallbacks when one search path is unavailable and streamed pipeline events so a reader can see how the response was produced.
+
+## What the reader gets
+
+The workspace separates document collections by purpose. A reader can ask a question, inspect the cited chunks and decide whether the source actually supports the answer.

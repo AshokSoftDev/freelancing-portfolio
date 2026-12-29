@@ -1,0 +1,15 @@
+I establish which organization owns every record and check membership on the server. The right storage model depends on data sensitivity, scale and how you manage backups and migrations.
+
+## Pick the tenant boundary
+
+Consider a scheduling tool used by several clinics. A staff member’s session establishes the permitted clinic. Queries, queued reminders and file lookups must all respect that boundary. A database per clinic can simplify tenant-specific recovery but adds migration overhead.
+
+## What I deliver
+
+- A tenant model with documented isolation and recovery decisions
+- Organization signup, invitations, role management and a core product workflow
+- An administration view and a plan for operating new accounts
+
+## What I need from you
+
+Bring examples of customer tiers, a role matrix and any region or retention constraints. We’ll define the smallest complete workflow your first customer needs.
